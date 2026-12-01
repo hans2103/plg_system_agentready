@@ -252,8 +252,8 @@ final class AgentReady extends CMSPlugin implements SubscriberInterface
 
 	/**
 	 * Adds the agent discovery links to the Link header, merged with links other plugins set:
-	 * llms.txt and the agent skills index (only when the file exists in the site root), the MCP Server Card
-	 * (file exists or plg_system_publicmcp is enabled), the
+	 * llms.txt and the agent skills index (only when the file exists in the site root), the MCP
+	 * Server Card (when the file exists or plg_system_publicmcp is enabled), the
 	 * sitemap (when its URL is set) and the Markdown version of this page (only when mayConvert()
 	 * allows it, so a noindex page or a logged-in user gets no alternate it cannot fetch).
 	 *

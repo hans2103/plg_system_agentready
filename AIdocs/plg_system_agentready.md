@@ -76,7 +76,7 @@ One `Link` header (`setHeader(…, true)`), merged with existing `Link` values b
 - `<{root}llms.txt>; rel="describedby"; type="text/markdown"`: `link_llms` and `JPATH_ROOT/llms.txt` exists;
 - `<{root}.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"`: `link_agent_skills` and the file exists;
 - `<{root}.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"`: `aiCatalogEnabled()`;
-- `<{root}.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"`: `link_mcp_server_card` and the card exists: the file in the site root (a static file: the CloudPanel vhost serves `/.well-known/` without PHP) or `PluginHelper::isEnabled('system', 'publicmcp')` (`hasMcpServerCard()`; that plugin answers the URL from Joomla, so the webserver must pass `/.well-known/mcp/` to index.php);
+- `<{root}.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"`: `link_mcp_server_card` and the card exists: the file in the site root (a static file: the CloudPanel vhost serves `/.well-known/` without PHP) or `PluginHelper::isEnabled('system', 'publicmcp')` (`hasMcpServerCard()`; that plugin answers the URL from Joomla, so the webserver must pass `/.well-known/mcp/` to index.php, e.g. nginx `location ^~ /.well-known/mcp/ { try_files $uri /index.php?$args; }`; verify the card URL returns 200 before leaving `link_mcp_server_card` on; README documents this);
 - `<{sitemap}>; rel="sitemap"; type="application/xml"`: `sitemap_url` set (relative → `Uri::root()` before it);
 - `<{page URL}>; rel="alternate"; type="text/markdown"`: Markdown on, `link_markdown` and `mayConvert()` (the same rule as the conversion, so the header never promises Markdown the page does not deliver).
 
