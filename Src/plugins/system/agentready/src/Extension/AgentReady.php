@@ -31,6 +31,7 @@ use Joomla\CMS\Event\Application\BeforeCompileHeadEvent;
 use Joomla\CMS\Event\PageCache\GetKeyEvent;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\Plugin\CMSPlugin;
+use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Event\Priority;
 use Joomla\Event\SubscriberInterface;
@@ -237,8 +238,22 @@ final class AgentReady extends CMSPlugin implements SubscriberInterface
 	}
 
 	/**
+	 * Tells whether the site has an MCP Server Card: a static file in the site root, or the
+	 * plg_system_publicmcp plugin, which answers that URL itself.
+	 *
+	 * @return  boolean
+	 *
+	 * @since   __DEPLOY_VERSION__
+	 */
+	private function hasMcpServerCard(): bool
+	{
+		return is_file(JPATH_ROOT . '/' . self::MCP_SERVER_CARD) || PluginHelper::isEnabled('system', 'publicmcp');
+	}
+
+	/**
 	 * Adds the agent discovery links to the Link header, merged with links other plugins set:
-	 * llms.txt and the agent skills index (only when the file exists in the site root), the
+	 * llms.txt and the agent skills index (only when the file exists in the site root), the MCP
+	 * Server Card (when the file exists or plg_system_publicmcp is enabled), the
 	 * sitemap (when its URL is set) and the Markdown version of this page (only when mayConvert()
 	 * allows it, so a noindex page or a logged-in user gets no alternate it cannot fetch).
 	 *
@@ -265,7 +280,7 @@ final class AgentReady extends CMSPlugin implements SubscriberInterface
 			$links[] = LinkHeader::link($root . self::AI_CATALOG, 'ai-catalog', 'application/json');
 		}
 
-		if ((int) $this->params->get('link_mcp_server_card', 1) === 1 && is_file(JPATH_ROOT . '/' . self::MCP_SERVER_CARD)) {
+		if ((int) $this->params->get('link_mcp_server_card', 1) === 1 && $this->hasMcpServerCard()) {
 			$links[] = LinkHeader::link($root . self::MCP_SERVER_CARD, 'describedby', 'application/json');
 		}
 
