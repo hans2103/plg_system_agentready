@@ -84,6 +84,9 @@ check('link around an image with alt kept',
 check('skip links removed',
 	md('<a href="#slider-end" class="sr-only focus:not-sr-only">Carrousel overslaan</a><a class="skip-link" href="#main">Naar de inhoud</a><p>Inhoud</p><span id="slider-end"></span>'),
 	'Inhoud');
+check('Alpine @-attribute with an arrow function',
+	md('<div id="review-form" x-data="{ open: false }" @click.window="if (a > b) { $nextTick(() => $refs.body.focus()) }" @hashchange.window="open = true"><p>Schrijf een review</p><img src="/images/a.jpg" alt="Bel @ ons" title="x @click=y"></div>'),
+	"Schrijf een review\n\n![Bel @ ons](" . BASE . 'images/a.jpg "x @click=y")');
 check('label of a removed control removed',
 	md('<p>Naam</p><label for="q">Zoeken</label><input id="q" name="q"><label><input type="checkbox" name="news"> Nieuwsbrief</label><label for="elsewhere">Blijft</label><p>Einde</p>'),
 	"Naam\n\nBlijft\n\nEinde");

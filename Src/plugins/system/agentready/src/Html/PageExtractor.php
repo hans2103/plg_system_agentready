@@ -55,7 +55,7 @@ final class PageExtractor
 
 		$doc      = new DOMDocument();
 		$previous = libxml_use_internal_errors(true);
-		$loaded   = $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_COMPACT);
+		$loaded   = $doc->loadHTML('<?xml encoding="UTF-8">' . self::prepare($html), LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_COMPACT);
 		libxml_clear_errors();
 		libxml_use_internal_errors($previous);
 
@@ -94,6 +94,44 @@ final class PageExtractor
 		}
 
 		return new ExtractedPage($meta, trim($inner), $jsonLd);
+	}
+
+	/**
+	 * Prepares the HTML for libxml, which parses HTML4:
+	 *
+	 * - "</" inside script and style elements becomes "<\/". In HTML4 a script or style ends at
+	 *   the first "</" followed by a letter, so a JavaScript string such as `<div></div>` ended
+	 *   the script early and the rest of the code became page text. In HTML5 only "</script"
+	 *   (or "</style") ends it; "<\/" means the same in JavaScript strings, JSON and CSS.
+	 * - An attribute name starting with "@" (Alpine.js shorthand for x-on:) becomes "x-on:".
+	 *   libxml does not accept "@" in a name and ends the tag at the next ">", also one inside
+	 *   the quoted value (`@click="() => open = true"`), so the rest of the tag became text.
+	 *
+	 * @param   string  $html  The page
+	 *
+	 * @return  string
+	 *
+	 * @since   __DEPLOY_VERSION__
+	 */
+	private static function prepare(string $html): string
+	{
+		$attribute = '[^\s"\'>\/=]+(?:\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s"\'>]+))?';
+
+		return preg_replace_callback(
+			'~(<(script|style)\b[^>]*>)(.*?)(</\2\s*>)|<[a-zA-Z][^\s\/>]*(?:\s+' . $attribute . '|\s*\/)*\s*>~is',
+			static function (array $match) use ($attribute): string {
+				if (($match[2] ?? '') !== '') {
+					return $match[1] . str_replace('</', '<\\/', $match[3]) . $match[4];
+				}
+
+				return preg_replace_callback(
+					'~(\s+)(' . $attribute . ')~',
+					static fn (array $part): string => $part[1] . ($part[2][0] === '@' ? 'x-on:' . substr($part[2], 1) : $part[2]),
+					$match[0]
+				) ?? $match[0];
+			},
+			$html
+		) ?? $html;
 	}
 
 	/**
