@@ -243,7 +243,7 @@ final class AgentReady extends CMSPlugin implements SubscriberInterface
 	 *
 	 * @return  boolean
 	 *
-	 * @since   __DEPLOY_VERSION__
+	 * @since   26.49.0
 	 */
 	private function hasMcpServerCard(): bool
 	{
