@@ -25,7 +25,7 @@ AI agents and LLM-based tools read web pages too. A full HTML page is mostly men
 
 **2. Link headers for agent discovery.** Every HTML page gets a `Link` header ([RFC 8288](https://www.rfc-editor.org/rfc/rfc8288)) that points agents to:
 
-- your `llms.txt` (only when that file exists);
+- your `llms.txt` (only when that file exists or the Public MCP plugin, `plg_system_publicmcp`, is enabled);
 - your agent skills index, `.well-known/agent-skills/index.json` (only when that file exists);
 - your Agentic Resource Discovery (ARD) manifest, `.well-known/ai-catalog.json` (only when that file exists); this one also goes into the HTML head as `<link rel="ai-catalog">`;
 - your MCP Server Card, `.well-known/mcp/server-card.json` (only when that file exists);
@@ -118,7 +118,7 @@ The selectors support `tag`, `#id`, `.class`, `[attr]`, `[attr=value]`, combinat
 |---|---|---|
 | Link headers | On | Send the `Link` header on HTML pages. Links set by other plugins are kept. |
 | llms.txt | On | Link to `/llms.txt`, only when that file exists in the site root. |
-| Agent skills index | On | Link to `/.well-known/agent-skills/index.json`, only when that file exists. |
+| Agent skills index | On | Link to `/.well-known/agent-skills/index.json`, only when that file exists or `plg_system_publicmcp` is enabled. |
 | AI catalog (ARD) | On | Link to `/.well-known/ai-catalog.json` (`rel="ai-catalog"`), in the `Link` header and as `<link>` in the HTML head, only when that file exists. |
 | MCP Server Card | On | Link to `/.well-known/mcp/server-card.json` (`rel="describedby"`), only when that file exists. |
 | Sitemap URL | Empty | The URL of your XML sitemap, for example `/sitemap.xml`. Empty sends no sitemap link. |

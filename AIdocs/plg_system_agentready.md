@@ -1,6 +1,7 @@
 # System plugin: agentready
 
 ### History
+- 2026-12-01: `link_mcp_server_card` also links when plg_system_publicmcp is enabled (`hasMcpServerCard()`), not only when the file exists (issue #000)
 - 2026-11-07: page created with the first version: Markdown for Agents merged with the agent discovery Link headers of the gehandicaptenvalkenswaard.nl plugin (issue #1)
 - 2026-11-07: `tidy()` leaves one space after the `#` of a heading (issue #1)
 - 2026-11-07: closer to Cloudflare: `MarkdownHeaders` (strip list, 6 MiB limit, site `Content-Signal` wins), site header/footer landmarks removed (issue #3)
@@ -75,7 +76,7 @@ One `Link` header (`setHeader(…, true)`), merged with existing `Link` values b
 - `<{root}llms.txt>; rel="describedby"; type="text/markdown"`: `link_llms` and `JPATH_ROOT/llms.txt` exists;
 - `<{root}.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"`: `link_agent_skills` and the file exists;
 - `<{root}.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"`: `aiCatalogEnabled()`;
-- `<{root}.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"`: `link_mcp_server_card` and the file exists (a static file: the CloudPanel vhost serves `/.well-known/` without PHP);
+- `<{root}.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"`: `link_mcp_server_card` and the card exists: the file in the site root (a static file: the CloudPanel vhost serves `/.well-known/` without PHP) or `PluginHelper::isEnabled('system', 'publicmcp')` (`hasMcpServerCard()`; that plugin answers the URL from Joomla, so the webserver must pass `/.well-known/mcp/` to index.php);
 - `<{sitemap}>; rel="sitemap"; type="application/xml"`: `sitemap_url` set (relative → `Uri::root()` before it);
 - `<{page URL}>; rel="alternate"; type="text/markdown"`: Markdown on, `link_markdown` and `mayConvert()` (the same rule as the conversion, so the header never promises Markdown the page does not deliver).
 
