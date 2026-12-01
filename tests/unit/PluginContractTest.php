@@ -43,7 +43,10 @@ check('listens to onAfterRoute at high priority', str_contains($source, "'onAfte
 check('listens to onPageCacheGetKey', str_contains($source, "'onPageCacheGetKey'   => 'onPageCacheGetKey'"), true);
 check('listens to onBeforeCompileHead', str_contains($source, "'onBeforeCompileHead' => 'onBeforeCompileHead'"), true);
 check('ai-catalog Link header', str_contains($source, "LinkHeader::link(\$root . self::AI_CATALOG, 'ai-catalog', 'application/json')"), true);
-check('MCP Server Card Link header, only when the file exists', str_contains($source, "is_file(JPATH_ROOT . '/' . self::MCP_SERVER_CARD)") && str_contains($source, "LinkHeader::link(\$root . self::MCP_SERVER_CARD, 'describedby', 'application/json')"), true);
+check('MCP Server Card Link header, only when the card exists', str_contains($source, "link_mcp_server_card', 1) === 1 && \$this->hasMcpServerCard()") && str_contains($source, "LinkHeader::link(\$root . self::MCP_SERVER_CARD, 'describedby', 'application/json')"), true);
+check('MCP Server Card exists: file in the site root', str_contains($source, "is_file(JPATH_ROOT . '/' . self::MCP_SERVER_CARD)"), true);
+check('MCP Server Card exists: or plg_system_publicmcp is enabled', str_contains($source, "PluginHelper::isEnabled('system', 'publicmcp')"), true);
+check('MCP Server Card: file check and publicmcp check are alternatives', preg_match("/function hasMcpServerCard\\(\\): bool\\s*\\{\\s*return is_file\\(JPATH_ROOT \\. '\\/' \\. self::MCP_SERVER_CARD\\) \\|\\| PluginHelper::isEnabled\\('system', 'publicmcp'\\);/", $source), 1);
 check('MCP Server Card path', str_contains($source, "MCP_SERVER_CARD = '.well-known/mcp/server-card.json'"), true);
 check('link_mcp_server_card defaults on', (string) ($fields['link_mcp_server_card']['default'] ?? ''), '1');
 check('Markdown alternate link only when the page may be converted', str_contains($source, "\$this->params->get('link_markdown', 1) === 1 && \$this->mayConvert(\$app)"), true);
