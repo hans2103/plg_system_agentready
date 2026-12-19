@@ -9,10 +9,11 @@
 - 2026-11-07: `link_mcp_server_card`: the MCP Server Card `.well-known/mcp/server-card.json` (`AgentReady::MCP_SERVER_CARD`) as `rel="describedby"` in the `Link` header, only when the file exists
 - 2026-11-24: `mayConvert()` moved to `Negotiation\ConversionPolicy`; the Markdown alternate in the `Link` header now also needs `mayConvert()`, so noindex pages and logged-in users get no alternate they cannot fetch (issue #17)
 - 2026-11-25: shop-page fixes from the Magento port: no indentation outside lists (no accidental code blocks), empty links get their `aria-label`/`title` or go, empty list items go, skip links and labels of removed controls go, link text trimmed (issue #000)
+- 2026-12-01: `PageExtractor::prepare()` before `loadHTML`: `</` in script/style escaped, Alpine `@`-attributes become `x-on:`; `tidy()` moves a list continuation 4+ spaces past its item's content back to that content (port of Magento v26.49.1, issue #26)
 - 2026-11-27: frontmatter has `url` (canonical, else `og:url`, made absolute) and `lang` (`<html lang>`), port of the Magento module (issue #21)
 
-Last updated: 2026-11-27
-Verified against: 26d9f28
+Last updated: 2026-12-01
+Verified against: 25bffc2
 Covers:
 - Src/plugins/system/agentready/
 
@@ -87,7 +88,7 @@ One `Link` header (`setHeader(…, true)`), merged with existing `Link` values b
 
 ## Extraction
 
-`PageExtractor::extract()` parses with `DOMDocument::loadHTML` (UTF-8 via the `<?xml encoding>` prefix, libxml errors suppressed), then:
+`PageExtractor::extract()` parses with `DOMDocument::loadHTML` (UTF-8 via the `<?xml encoding>` prefix, libxml errors suppressed) after `prepare()`: libxml parses HTML4, so `</` inside `<script>`/`<style>` becomes `<\/` (else a `</div>` in a JS string ends the script and code leaks into the text; JSON-LD stays valid) and an attribute name starting with `@` (Alpine.js) becomes `x-on:` (else libxml ends the tag at the `>` of `() =>`); only attribute names change, not values or script contents. Then:
 - **meta**: title = `meta[name=title]` → `og:title` → `<title>`; description = `meta[name=description]` → `og:description`; url = `link[rel=canonical]` → `og:url`, resolved against the base URL; lang = `<html lang>`; image = `og:image`; whitespace collapsed. Frontmatter order: title, description, url, lang, image.
 - **JSON-LD**: every `script[type=application/ld+json]` in the document (case-insensitive type), trimmed.
 - **content**: the first match of the content selectors in list order (not document order); null when none matches.
@@ -99,7 +100,7 @@ One `Link` header (`setHeader(…, true)`), merged with existing `Link` values b
 
 ## Rendering
 
-`MarkdownRenderer::render()`: league `HtmlConverter` with `header_style` atx, `strip_tags`, `remove_nodes` script/style/noscript/template, `strip_placeholder_links`, `hard_break` false (a `<br>` becomes two spaces + newline), `list_item_style` `-`, plus `TableConverter`. Then `tidy()` outside fenced code: whitespace-only lines emptied, links without text (`[ ](url)`, not `![](src)`) removed with one surrounding space, leading whitespace removed outside lists (a list item and the indented lines after it keep theirs when it is four spaces or a tab: nesting and continuation), extra spaces after a heading's `#` and trailing spaces removed (two trailing spaces after text kept), runs of blank lines collapsed, HTML entities decoded except `&lt;`/`&gt;`. Empty body → `''`.
+`MarkdownRenderer::render()`: league `HtmlConverter` with `header_style` atx, `strip_tags`, `remove_nodes` script/style/noscript/template, `strip_placeholder_links`, `hard_break` false (a `<br>` becomes two spaces + newline), `list_item_style` `-`, plus `TableConverter`. Then `tidy()` outside fenced code: whitespace-only lines emptied, links without text (`[ ](url)`, not `![](src)`) removed with one surrounding space, leading whitespace removed outside lists (a list item and the indented lines after it keep theirs when it is four spaces or a tab: nesting and continuation; a continued line four or more spaces past its item's content column moves back to that column, else it would be a code block inside the item), extra spaces after a heading's `#` and trailing spaces removed (two trailing spaces after text kept), runs of blank lines collapsed, HTML entities decoded except `&lt;`/`&gt;`. Empty body → `''`.
 
 Layout: `---` frontmatter with JSON-encoded values (valid YAML), body, then ```` ```json ```` with each JSON-LD block on its own line; parts separated by a blank line, one trailing newline. `estimateTokens()` = ceil(characters / 4).
 

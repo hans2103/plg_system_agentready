@@ -102,6 +102,23 @@ foreach (['Article title', 'Article footer', 'Section header', 'Text'] as $kept)
 $inMain = PageExtractor::extract('<body><main><header><h1>Main title</h1></header><p>x</p></main></body>', 'main', '', 'https://example.com/');
 check('header inside main kept', $inMain?->contentHtml, '<header><h1>Main title</h1></header> <p>x</p>');
 
+$scripts = PageExtractor::extract(
+	'<html><head><script type="application/ld+json">{"@type":"Thing","name":"a</b>"}</script></head>'
+	. '<body><main><div><p>Before</p>'
+	. '<script>const t = `<form class="x"><input></div>`; leakedCode(t);</script>'
+	. '<script type="text/x-template"><SPAN>not text</SPAN></script>'
+	. '<p>After</p></div></main></body></html>',
+	'main',
+	REMOVE,
+	'https://example.com/'
+);
+$scriptsHtml = $scripts?->contentHtml ?? '';
+check('closing tag inside a script does not end it', str_contains($scriptsHtml, 'leakedCode'), false);
+check('closing tag inside a template script does not end it', str_contains($scriptsHtml, 'not text'), false);
+check('content around scripts kept', str_contains($scriptsHtml, 'Before') && str_contains($scriptsHtml, 'After'), true);
+$thing = json_decode($scripts?->jsonLd[0] ?? '', true);
+check('json-ld with an escaped closing tag stays valid', [$thing['@type'] ?? null, $thing['name'] ?? null], ['Thing', 'a</b>']);
+
 check('empty html', PageExtractor::extract('   ', 'body', '', 'https://example.com/'), null);
 check('no matching selector', PageExtractor::extract('<body><p>x</p></body>', 'main', '', 'https://example.com/'), null);
 check('invalid selectors only', PageExtractor::extract('<body><p>x</p></body>', 'a:hover', '', 'https://example.com/'), null);

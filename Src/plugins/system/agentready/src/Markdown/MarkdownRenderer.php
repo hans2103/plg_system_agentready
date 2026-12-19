@@ -88,8 +88,9 @@ final class MarkdownRenderer
 	public static function tidy(string $markdown): string
 	{
 		$lines   = explode("\n", str_replace(["\r\n", "\r"], "\n", $markdown));
-		$inFence = false;
-		$inList  = false;
+		$inFence       = false;
+		$inList        = false;
+		$contentIndent = 0;
 
 		foreach ($lines as $i => $line) {
 			if (preg_match('/^\s{0,3}(```|~~~)/', $line) === 1) {
@@ -115,12 +116,23 @@ final class MarkdownRenderer
 			) ?? $line;
 
 			// Indentation only means something inside a list (nesting, continued items); anywhere
-			// else four or more spaces would turn the line into a code block.
-			$item   = preg_match('/^\s*([-*+]|\d{1,9}[.)])(\s|$)/', $line) === 1;
+			// else four or more spaces would turn the line into a code block. A continued line
+			// four or more spaces past its item's content would be a code block inside the item,
+			// so it moves back to the item's content.
+			$item   = preg_match('/^([ \t]*)([-*+]|\d{1,9}[.)])( +|$)/', $line, $marker) === 1;
 			$inList = $item || ($inList && preg_match('/^\s/', $line) === 1);
-			$line   = $inList && preg_match('/^( {4}|\t)/', $line) === 1
-				? $line
-				: ltrim($line, " \t");
+			$keep   = $inList && preg_match('/^( {4}|\t)/', $line) === 1;
+
+			if ($item) {
+				$contentIndent = \strlen($marker[1]) + \strlen($marker[2]) + max(1, \strlen($marker[3]));
+			} elseif ($inList && preg_match('/^( +)\S/', $line, $indent) === 1
+				&& \strlen($indent[1]) >= $contentIndent + 4
+			) {
+				$line = str_repeat(' ', $contentIndent) . ltrim($line, ' ');
+				$keep = true;
+			}
+
+			$line = $keep ? $line : ltrim($line, " \t");
 			$line = preg_replace('/^(#{1,6})\s{2,}/', '$1 ', $line) ?? $line;
 			$line = preg_match('/\S  $/', $line) === 1 ? $line : rtrim($line);
 

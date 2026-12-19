@@ -21,7 +21,7 @@ TEST_AFTER_IMPORT_SQL="after.sql"
 ANONYMIZE_SQL="anon.sql"
 CONF
 printf 'UPDATE `#__extensions` SET `params` = 1;\n' > "$copy/after.sql"
-printf 'UPDATE `#__kwekfestijn_club` SET `iban` = 2;\n' > "$copy/anon.sql"
+printf 'UPDATE `#__mijnextensie_club` SET `iban` = 2;\n' > "$copy/anon.sql"
 git_init "$copy"
 
 writeConfig() { # map database prefix secret
@@ -90,7 +90,7 @@ grep -q 'UPDATE `tst_extensions` SET `params` = 1;' "$FAKE_SQL" && pass "  TEST_
 grep -q 'TRUNCATE TABLE `tst_action_logs`;' "$FAKE_SQL" && pass "  actielog geleegd" || bad "  actielog niet geleegd"
 grep -qF "UPDATE \`tst_users\` SET \`email\` = CONCAT('user', \`id\`, '@example.invalid') WHERE \`id\` NOT IN (SELECT \`user_id\` FROM \`tst_user_usergroup_map\` WHERE \`group_id\` IN (8));" "$FAKE_SQL" \
     && pass "  e-mailadressen vervangen behalve Super Users (standaard 8)" || bad "  e-mail-SQL klopt niet: $(grep users "$FAKE_SQL")"
-grep -q 'UPDATE `tst_kwekfestijn_club` SET `iban` = 2;' "$FAKE_SQL" && pass "  ANONYMIZE_SQL met prefix" || bad "  ANONYMIZE_SQL niet gedraaid"
+grep -q 'UPDATE `tst_mijnextensie_club` SET `iban` = 2;' "$FAKE_SQL" && pass "  ANONYMIZE_SQL met prefix" || bad "  ANONYMIZE_SQL niet gedraaid"
 [ "$(grep -n 'iban' "$FAKE_SQL" | cut -d: -f1)" -lt "$(grep -n 'tst_extensions' "$FAKE_SQL" | cut -d: -f1)" ] \
     && pass "  anonimiseren vóór TEST_AFTER_IMPORT_SQL" || bad "  volgorde anonimiseren klopt niet"
 same "  \$secret van live overgenomen" 'liveGeheim123' "$(secretOf "$tmp/test")"
@@ -117,7 +117,7 @@ same "  één config-back-up over" 1 "$(files 'configuration-before-import-*.php
 # --no-anonymize: geen anonimisering, wel sessies en TEST_AFTER_IMPORT_SQL.
 sleep 1; refresh --yes --no-anonymize
 same "--no-anonymize geeft exit 0" 0 "$rc"
-grep -q 'action_logs\|example.invalid\|kwekfestijn_club' "$FAKE_SQL" && bad "  toch geanonimiseerd" || pass "  niet geanonimiseerd"
+grep -q 'action_logs\|example.invalid\|mijnextensie_club' "$FAKE_SQL" && bad "  toch geanonimiseerd" || pass "  niet geanonimiseerd"
 grep -q 'TRUNCATE TABLE `tst_session`;' "$FAKE_SQL" && grep -q 'tst_extensions' "$FAKE_SQL" && pass "  sessies en TEST_AFTER_IMPORT_SQL wel" || bad "  sessies of after-SQL ontbreken"
 has "  waarschuwt dat er niet geanonimiseerd is" 'NIET geanonimiseerd'
 

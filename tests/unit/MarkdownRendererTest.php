@@ -50,6 +50,8 @@ check('tidy: four-space nesting kept', MarkdownRenderer::tidy("- a\n    - b"), "
 check('tidy: deep indentation outside lists gone', MarkdownRenderer::tidy("Price\n\n     € 7,49\n\t\tIn stock"), "Price\n\n€ 7,49\nIn stock");
 check('tidy: list nesting kept after blank line', MarkdownRenderer::tidy("1. a\n\n    - b\n        - c"), "1. a\n\n    - b\n        - c");
 check('tidy: ordered list continuation kept', MarkdownRenderer::tidy("1. Name\n\n      Review text"), "1. Name\n\n      Review text");
+check('tidy: continuation no code block in item', MarkdownRenderer::tidy("- Name\n\n      In stock\n\n     € 7,49"), "- Name\n\n  In stock\n\n     € 7,49");
+check('tidy: nested continuation to its item', MarkdownRenderer::tidy("- a\n    - b\n\n              deep"), "- a\n    - b\n\n      deep");
 check('tidy: indentation after a list ends gone', MarkdownRenderer::tidy("- a\n\nText\n\n     more"), "- a\n\nText\n\nmore");
 check('tidy: empty links dropped', MarkdownRenderer::tidy("Share [ ](https://x.test/a)[](https://x.test/b)[\t](https://x.test/c) here"), "Share here");
 check('tidy: image without alt kept', MarkdownRenderer::tidy('![](https://x.test/a.jpg)'), '![](https://x.test/a.jpg)');
