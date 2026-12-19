@@ -12,7 +12,7 @@ Agent Ready is a Joomla package (`pkg_agentready`) with one system plugin, `plg_
 - **Markdown for Agents**: `Accept: text/markdown` gets a Markdown version of the page (frontmatter, main content, JSON-LD), as Cloudflare's Markdown for Agents does on paid plans.
 - **Link headers** (RFC 8288) on HTML pages to `llms.txt`, `.well-known/agent-skills/index.json`, `.well-known/mcp/server-card.json`, `.well-known/ai-catalog.json` (also as `<link rel="ai-catalog">` in the head), the sitemap and the Markdown alternate.
 
-Public repo, reusable on any site. First user: momentsuntil.com (Cloudflare Free); also gehandicaptenvalkenswaard.nl.
+Public repo, reusable on any site.
 
 **Requirements:** Joomla 5.3.3+ (Joomla 6 ready), PHP 8.3+.
 
