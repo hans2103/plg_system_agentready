@@ -1,10 +1,10 @@
 # Agent Ready voor Joomla — ontwerp
 
-Datum: 2026-11-07 · Issue: #1 · Status: goedgekeurd voor bouw (opdracht uit de momentsuntil-sessie)
+Datum: 2026-11-07 · Issue: #1 · Status: goedgekeurd voor bouw
 
 ## Aanleiding
 
-momentsuntil.com (Joomla 6, mu-template, Cloudflare Free) faalt op isitagentready.com voor
+De eerste site (Joomla 6, mu-template, Cloudflare Free) faalt op isitagentready.com voor
 `markdownNegotiation`. Cloudflare's eigen *Markdown for Agents* vraagt een Pro-plan. Deze plugin doet
 hetzelfde aan de origin en is herbruikbaar op elke Joomla 5.3+/6-site.
 
@@ -115,8 +115,8 @@ publieke extensie heeft geen download-sleutel (`dlid`). De installatie zet de pl
 
 ## Samenvoeging met plg_system_agentready (2026-11-07)
 
-Op verzoek van Hans (via de sessie "Gehandicapten Valkenswaard site testing") is deze plugin
-samengevoegd met de `plg_system_agentready` die daar voor gehandicaptenvalkenswaard.nl was gemaakt.
+Op verzoek van Hans is deze plugin
+samengevoegd met de `plg_system_agentready` die voor een andere site was gemaakt.
 Naam: **Agent Ready** (`pkg_agentready`, `plg_system_agentready`, namespace
 `HKweb\Plugin\System\AgentReady`, update server `https://updates.hkweb.nl/agentready/`): de plugin
 doet Markdown én agent-discovery, en sluit aan bij isitagentready.com.

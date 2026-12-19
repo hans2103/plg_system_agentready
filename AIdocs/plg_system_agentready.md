@@ -2,7 +2,7 @@
 
 ### History
 - 2026-12-01: `link_mcp_server_card` also links when plg_system_publicmcp is enabled (`hasMcpServerCard()`), not only when the file exists (issue #000)
-- 2026-11-07: page created with the first version: Markdown for Agents merged with the agent discovery Link headers of the gehandicaptenvalkenswaard.nl plugin (issue #1)
+- 2026-11-07: page created with the first version: Markdown for Agents merged with the agent discovery Link headers of an earlier site plugin (issue #1)
 - 2026-11-07: `tidy()` leaves one space after the `#` of a heading (issue #1)
 - 2026-11-07: closer to Cloudflare: `MarkdownHeaders` (strip list, 6 MiB limit, site `Content-Signal` wins), site header/footer landmarks removed (issue #3)
 - 2026-11-07: `link_ai_catalog`: the ARD manifest `.well-known/ai-catalog.json` (`AgentReady::AI_CATALOG`) as `rel="ai-catalog"` in the Link header and as `<link>` in the head (`onBeforeCompileHead`), when the file exists (issue #000)
@@ -116,7 +116,7 @@ The defaults of `content_selector` and `remove_selectors` exist twice (manifest 
 
 ## Tests
 
-`tests/unit/`: `AcceptHeaderTest`, `SelectorTest`, `UrlResolverTest`, `PageExtractorTest`, `MarkdownRendererTest`, `VaryHeaderTest`, `LinkHeaderTest`, `MarkdownHeadersTest`, `ConversionPolicyTest` (noindex in meta or `X-Robots-Tag`, logged-in users, settings off), `ConversionCasesTest` (end-to-end cases from gehandicaptenvalkenswaard.nl and momentsuntil.com) and `PluginContractTest` (manifest ↔ class settings ↔ en-GB/nl-NL strings, subscribed events, package version, the alternate link depends on `mayConvert()`). `AgentReady` itself has no unit test (it needs Joomla); test it on a DDEV site (`docs/Ontwikkelworkflow.md`).
+`tests/unit/`: `AcceptHeaderTest`, `SelectorTest`, `UrlResolverTest`, `PageExtractorTest`, `MarkdownRendererTest`, `VaryHeaderTest`, `LinkHeaderTest`, `MarkdownHeadersTest`, `ConversionPolicyTest` (noindex in meta or `X-Robots-Tag`, logged-in users, settings off), `ConversionCasesTest` (end-to-end cases from real Joomla pages) and `PluginContractTest` (manifest ↔ class settings ↔ en-GB/nl-NL strings, subscribed events, package version, the alternate link depends on `mayConvert()`). `AgentReady` itself has no unit test (it needs Joomla); test it on a DDEV site (`docs/Ontwikkelworkflow.md`).
 
 ## See also
 

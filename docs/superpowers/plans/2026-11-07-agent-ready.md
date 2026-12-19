@@ -101,6 +101,6 @@ Each is a test in the task that owns the code (Tasks 2, 4, 5, 6).
 ### Task 8: Docs, build, DDEV verification
 
 - [ ] README (EN: what, install, settings, caching incl. Cloudflare Cache Everything note), CLAUDE.md, AIdocs `_index.md`, `pkg_agentready.md`, `plg_system_agentready.md`, `docs/Ontwikkelworkflow.md`, `docs/Release en deployment procedure.md` (NL).
-- [ ] `bash package.sh`; install zip on momentsuntil DDEV (`ddev exec php cli/joomla.php extension:install --path=…`).
-- [ ] `curl -sk -H 'Accept: text/markdown' https://momentsuntil.ddev.site:<port>/` → `content-type: text/markdown; charset=utf-8`, `vary` contains Accept, `x-markdown-tokens`, Markdown body with frontmatter and JSON-LD; plain curl → HTML with `Vary: Accept`; with page cache on: both variants correct on the second request.
+- [ ] `bash package.sh`; install zip on a DDEV test site (`ddev exec php cli/joomla.php extension:install --path=…`).
+- [ ] `curl -sk -H 'Accept: text/markdown' https://mijn-site.ddev.site:<port>/` → `content-type: text/markdown; charset=utf-8`, `vary` contains Accept, `x-markdown-tokens`, Markdown body with frontmatter and JSON-LD; plain curl → HTML with `Vary: Accept`; with page cache on: both variants correct on the second request.
 - [ ] Commit docs.

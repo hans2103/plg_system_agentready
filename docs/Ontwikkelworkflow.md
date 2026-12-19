@@ -34,11 +34,11 @@ bash package.sh                      # packages/{versie}/pkg_agentready-{versie}
 
 `package.sh` zonder versie stempelt niets. Installeer de zip op een testsite, of zet de plugin met `bash bin/deploy-ddev.sh` in de lokale site (rsync, geen symlinks).
 
-Testen op een DDEV-site (bijv. momentsuntil):
+Testen op een DDEV-site (hier `mijn-site`):
 
 ```bash
-curl -sk -H 'Accept: text/markdown' -D - https://momentsuntil.ddev.site:<poort>/
-curl -sk -D - https://momentsuntil.ddev.site:<poort>/ -o /dev/null | grep -i '^link\|^vary'
+curl -sk -H 'Accept: text/markdown' -D - https://mijn-site.ddev.site:<poort>/
+curl -sk -D - https://mijn-site.ddev.site:<poort>/ -o /dev/null | grep -i '^link\|^vary'
 ```
 
 Verwacht: `content-type: text/markdown; charset=utf-8`, `vary: Accept`, `x-markdown-tokens` en Markdown met frontmatter en JSON-LD; zonder de Accept-header HTML met `Link` en `Vary: Accept`. Zet ook eens *Systeem - Paginacache* aan en vraag beide varianten twee keer op.
