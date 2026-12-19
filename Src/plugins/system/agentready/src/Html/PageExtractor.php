@@ -111,7 +111,7 @@ final class PageExtractor
 	 *
 	 * @return  string
 	 *
-	 * @since   __DEPLOY_VERSION__
+	 * @since   26.51.0
 	 */
 	private static function prepare(string $html): string
 	{
