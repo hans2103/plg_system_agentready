@@ -10,7 +10,7 @@
 #   dan gaat de push niet door.
 #
 # Noodknop: ${ENV_PREFIX}_SKIP_CI_LOCAL=1 git push … slaat de controle over (met een waarschuwing);
-# ENV_PREFIX komt uit scripts.conf (hier KWEKFESTIJN_SKIP_CI_LOCAL), zonder ENV_PREFIX: SKIP_CI_LOCAL (#645).
+# ENV_PREFIX komt uit scripts.conf (bijv. MIJNEXTENSIE_SKIP_CI_LOCAL), zonder ENV_PREFIX: SKIP_CI_LOCAL (#645).
 # `git push --no-verify` slaat alle hooks over.
 
 zero="0000000000000000000000000000000000000000"

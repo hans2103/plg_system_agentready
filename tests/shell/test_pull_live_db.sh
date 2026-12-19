@@ -175,13 +175,13 @@ pull --keep=abc; same "--keep=abc is ongeldig" 2 "$rc"
 # --anonymize: na de import persoonsgegevens overschrijven, met het lokale tabelprefix (#56).
 rm -rf "$site/backup"; : > "$FAKE_SQL"; pull --no-backup
 same "zonder --anonymize geen SQL" "" "$(cat "$FAKE_SQL")"
-printf 'UPDATE `#__kwek_club` SET `email` = NULL;\n' > "$copy/anon.sql"
+printf 'UPDATE `#__mijnextensie_club` SET `email` = NULL;\n' > "$copy/anon.sql"
 printf 'ANONYMIZE_SQL="anon.sql"\n' >> "$copy/scripts.conf"
 rm -rf "$site/backup"; : > "$FAKE_SQL"; pull --no-backup --anonymize
 same "--anonymize geeft exit 0" 0 "$rc"
 grep -q 'UPDATE `tst_users` SET' "$FAKE_SQL" && pass "  Joomla-gebruikers geanonimiseerd met prefix tst_" || bad "  geen users-update: $(cat "$FAKE_SQL")"
 grep -q 'example.invalid' "$FAKE_SQL" && pass "  e-mail naar example.invalid" || bad "  geen example.invalid-adres"
-grep -q 'UPDATE `tst_kwek_club` SET `email` = NULL;' "$FAKE_SQL" && pass "  ANONYMIZE_SQL uit scripts.conf met prefix" || bad "  ANONYMIZE_SQL niet uitgevoerd: $(cat "$FAKE_SQL")"
+grep -q 'UPDATE `tst_mijnextensie_club` SET `email` = NULL;' "$FAKE_SQL" && pass "  ANONYMIZE_SQL uit scripts.conf met prefix" || bad "  ANONYMIZE_SQL niet uitgevoerd: $(cat "$FAKE_SQL")"
 [ "$(grep -E 'import-db|mysql' "$FAKE_LOG" | head -1 | grep -c import-db)" = 1 ] && pass "  pas na de import" || bad "  volgorde import/mysql klopt niet"
 printf 'ANONYMIZE_SQL="bestaat-niet.sql"\n' >> "$copy/scripts.conf"
 rm -rf "$site/backup"; pull --no-backup --anonymize
